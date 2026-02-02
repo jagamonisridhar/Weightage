@@ -1,0 +1,101 @@
+@import "./mixins";
+@import "./variable";
+
+/*card view css start*/
+.mobileCardRow {
+    border-radius: 4px;
+    box-shadow: 0 3px 8px #2d33481a, 0 0 1px #2d334866;
+    border: solid 1px #dadce0;
+    background-color: #fff;
+    padding: 16px;
+    position: relative;
+    margin-bottom: 8px;
+    cursor: pointer;
+    display: flex;
+    flex-wrap: nowrap;
+    flex-direction: column;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+     
+    line-height: 19px;
+    color: $placeholder-text-color;
+}
+
+.mobileCardRow .utitle {
+    width: 50%;
+    @include font(normal, 400, 12px, '', 17px, $placeholder-text-color);
+    margin-bottom: 8px;
+
+    span {
+        @include font(normal, 700, 12px, '', 17px, $placeholder-text-color);
+        word-break: break-all;
+    }
+}
+
+.mobileCardRow .utitle.uid {
+    text-align: right;
+}
+
+.mobileCardRow .utitle.uemail {
+    width: 100%;
+    @include font(normal, 700, 16px, '', 20px, $dark-grey-color);
+    margin-bottom: 8px;
+}
+
+.mobileCardRow .utitle.urole {
+    color: $light-grey-color;
+    font-weight: 700;
+     
+    margin: 0;
+
+    span {
+        color: #333;
+
+        &.date {
+            color: $light-grey-color !important;
+        }
+    }
+}
+
+.status {
+    text-align: left;
+    // width: 50%;
+    margin: 0;
+}
+
+span.badge {
+    border-radius: 10px;
+    font-size: 12px;
+    text-transform: uppercase;
+    font-weight: bold;
+    padding: 4px 10px;
+    cursor: pointer;
+    line-height: 15px;
+}
+
+span.badge.success {
+    background-color: rgba(26, 188, 107, 0.2);
+    color: $green-color;
+    border: 1px rgba(26, 188, 107, 0.2);
+}
+
+span.badge.error {
+    background-color: rgba(213, 0, 0, 0.2);
+    color: $red-color;
+    border: 1px rgba(213, 0, 0, 0.2);
+}
+
+span.badge.new {
+    background-color: #faca3033;
+    color: #e67e22;
+    border: 1px rgba(250, 202, 48, .2);
+}
+
+span.badge.disable {
+    background-color: rgba(136, 148, 160, 1);
+    color: $light-grey-color;
+    border: 1px rgba(136, 148, 160, 1);
+}
+
+/*card view css end*/

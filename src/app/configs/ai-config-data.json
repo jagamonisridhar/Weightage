@@ -1,0 +1,105 @@
+{
+  "config1": {
+    "request_id": "1a835590-06fd-4b27-8f28-03868f738d45",
+    "door_details": [
+      {
+        "configurations": [
+          {
+            "confidence": 100.0,
+            "configuration": "Collection",
+            "value": "Classic™ Steel - Premium Series"
+          },
+          {
+            "confidence": 97.9,
+            "configuration": "DoorType",
+            "value": "Double"
+          },
+          {
+            "confidence": 97.8,
+            "configuration": "Design",
+            "value": "Short Panel"
+          },
+          {
+            "confidence": 80.16,
+            "configuration": "TopSection",
+            "value": "Solid Short Elegant"
+          },
+          {
+            "confidence": "",
+            "configuration": "Handle",
+            "value": ""
+          },
+          {
+            "confidence": "",
+            "configuration": "Hinge",
+            "value": ""
+          },
+          {
+            "confidence": "",
+            "configuration": "Step-plate",
+            "value": ""
+          },
+          {
+            "confidence": 95.74,
+            "configuration": "Base Color",
+            "value": "Mocha Brown"
+          },
+          {
+            "confidence": "",
+            "configuration": "Overlay Color",
+            "value": ""
+          }
+        ],
+        "multi_configurations": [
+          {
+            "configuration": "Collection",
+            "value": []
+          },
+          {
+            "configuration": "DoorType",
+            "value": []
+          },
+          {
+            "configuration": "Design",
+            "value": []
+          },
+          {
+            "configuration": "TopSection",
+            "value": ""
+          },
+          {
+            "configuration": "Handle",
+            "value": ""
+          },
+          {
+            "configuration": "Hinge",
+            "value": ""
+          },
+          {
+            "configuration": "Step-plate",
+            "value": ""
+          },
+          {
+            "configuration": "Base Color",
+            "value": []
+          },
+          {
+            "configuration": "Overlay Color",
+            "value": ""
+          }
+        ],
+        "coordinates": {
+          "X1": 308,
+          "Y1": 211,
+          "X2": 486,
+          "Y2": 211,
+          "X3": 486,
+          "Y3": 288,
+          "X4": 308,
+          "Y4": 289
+        },
+        "extracted_image": "iVBORw0KGgoAAAANSUhEUgAAALMAAABPCAYAAACgRPSR...<TRUNCATED BASE64 STRING>"
+      }
+    ]
+  }
+}

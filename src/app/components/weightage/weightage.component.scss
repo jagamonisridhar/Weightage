@@ -1,0 +1,312 @@
+@import '../../../styles/helpers/mixins';
+@import '../../../styles/helpers/variable';
+
+.visual-home {
+  flex-direction: row-reverse;
+  padding: 1rem;
+}
+
+// .mainContent {
+//   overflow: auto;
+//   height: calc(120vh - 8rem);
+// }
+
+.middle-content {
+  // padding-top: 7.5rem;
+  height: auto;
+}
+
+.selectDoorImage {
+  margin-bottom: 1rem;
+
+  p {
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+  }
+}
+
+.heading {
+  @include font(normal, 700, 20px, '', 25px, #2a292a);
+}
+
+.thumb-img {
+  position: relative;
+
+  .thumb-icon {
+    position: absolute;
+    margin: auto;
+    border: 2px solid #17a85f;
+    width: 100%;
+    height: 100%;
+
+    .check-icon {
+      background-color: #17a85f;
+      width: 25px;
+      height: 25px;
+      line-height: 20px;
+      text-align: center;
+      top: 0;
+      right: 0;
+      margin: auto 0 auto auto;
+      position: relative;
+      border-radius: 0 0px 0px 4px;
+
+      img {
+        width: 14px !important;
+      }
+    }
+  }
+}
+
+.mainDiv {
+  // height: calc(100vh - 11rem);
+  // overflow-y: auto;
+  // overflow-x: hidden;
+
+  .doorDesignList {
+    display: grid;
+    grid-template: repeat(5, auto) / repeat(5, 1fr);
+    grid-gap: 8px;
+
+    .reupload{
+      .reUpload{
+        @include font(normal, 700, 15px, '', 17px, #66332b);
+      }
+      .productName{
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100%;
+        line-height: 1rem;
+        min-height: 1.5rem;
+        margin-top: 8px;
+        text-align: center;
+      }
+    }
+
+    .door-price {
+      @include font(normal, 700, 11px, '', 17px, $black-color);
+        margin: 5px 0 0 0;
+        align-items: end;
+        display: flex;
+        text-align: center;
+
+        &.productName{
+          display: -webkit-box;
+          -webkit-line-clamp: 2;
+          -webkit-box-orient: vertical;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          max-width: 100%;
+          min-height: 2rem;
+          @include font(normal, 400, 11px, '', 16px, $black-color);
+          margin-top: 8px;
+        }
+    }
+
+    .DoorImage img.door-image {
+      width: 100%;
+      max-width: 100%;
+      aspect-ratio: 1 / 0.4;
+      object-fit: contain;
+    }
+  }
+}
+
+.doorContent {
+  margin-left: 8px;
+}
+
+.disable_Item {
+  pointer-events: none;
+}
+
+.loader-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.loader {
+  width: 50px;
+  height: 50px;
+  border: 6px solid #ccc;
+  border-top-color: #333;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.text-lable-input {
+  padding: 8px;
+  width: 40%;
+}
+
+.bt-ml-10 {
+  margin-left: 20px;
+}
+
+.tb-w-50 {
+  width: 65%;
+}
+
+.w-50 {
+  width: 50% !important;
+}
+
+.w-100 {
+  width: 100% !important;
+}
+
+.tb-input-w {
+  width: 100% !important;
+}
+
+.maxWidth200 { 
+  max-width: 200px;
+}
+
+.maxWidth120 { 
+  max-width: 120px;
+}
+
+.handCursor{
+  cursor: pointer;
+}
+
+.config-item {
+  display: flex;
+  justify-content: space-between;  
+  border-bottom: 1px solid #000;
+}
+.config-item:last-child {
+  border-bottom: none;
+}
+
+// .tr-w {
+//   width: 50px;
+// }
+
+.ml-2em {
+  margin-left: 2rem;
+  margin-top: -18rem;
+}
+
+.table {
+  border-collapse: collapse;
+}
+
+// thead {
+//   background: #eee;
+//   cursor: pointer;
+// }
+
+summary {
+  list-style: none;
+}
+
+@media (max-width:1079px) {
+  .visual-home {
+    padding: 0;
+  }
+
+  .mainDiv {
+    height: calc(100vh - 38rem);
+  }
+
+  .mainContent {
+    overflow: auto;
+    height: calc(100vh - 32rem);
+  }
+}
+
+@media (max-width: 743px) {
+  .heading {
+    font-size: 20px;
+  }
+
+  .mainDiv {
+    height: calc(100vh - 15rem);
+
+    .doorDesignList.singleDoorMobile {
+      grid-template-columns: repeat(auto-fill, minmax(114px, 1fr)) !important;
+    }
+  }
+
+  .middle-content {
+    height: 85vh;
+    padding-top: 0rem;
+  }
+
+  .mainContent {
+    overflow: auto;
+    height: calc(100vh - 28rem);
+  }
+}
+
+@media only screen and (min-width:744px) and (max-width:1079px) and (orientation: landscape) {
+  .middle-content {
+    overflow-y: auto;
+    height: 100vh;
+  }
+}
+
+@media (max-width: 991px) and (orientation: landscape) {
+  .right-scroll {
+    height: 50vh;
+    overflow-x: hidden;
+  }
+
+  .mainContent {
+    height: calc(100vh - 0rem);
+  }
+}
+
+@media screen and (min-width: 768px) and (max-width: 1024px) and (orientation: landscape) {
+  .mainContent{
+    height: calc(100vh - 9rem);
+  }
+}
+
+
+
+.weightageTable{
+  th,
+  td{
+   border: 1px solid #000 !important;
+   padding: 0.2rem;
+  }
+
+  th:nth-child(3),
+  td:nth-child(3){
+    width: 25% !important;
+  }
+
+}

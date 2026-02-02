@@ -1,0 +1,51 @@
+@import "./mixins";
+@import "./variable";
+
+//check-box css//
+.checkbox input[type=checkbox] {
+    opacity: 0;
+    padding: 0;
+    width: 12px;
+    margin: 0 !important;
+}
+
+.checkbox>label {
+    position: relative;
+    cursor: pointer;
+}
+
+.checkbox input[type=checkbox]+span {
+    margin-left: 32px;
+    display: inline-block;
+    padding: 6px 0 !important;
+    margin-bottom: 0;
+    @include font(normal, 400, 16px, '', 19px, $placeholder-text-color);
+}
+
+.checkbox input[type=checkbox]+span::before {
+    padding: 15px;
+    width: 24px !important;
+    height: 24px !important;
+    top: 0;
+    left: 0;
+    position: absolute;
+    content: " ";
+}
+
+.checkbox input[type=checkbox]+span:hover::before {
+    border-radius: 50% !important;
+    background-color: #f1f1f1 !important;
+}
+
+.checkbox input[type=checkbox]:checked+span:hover::before {
+    border-radius: 50% !important;
+    background-color: #e0d6d5 !important;
+}
+
+.checkbox input[type=checkbox]:checked+span::before {
+    background: url("/assets/images/check-box-selected.svg") center no-repeat !important;
+}
+
+.checkbox input[type=checkbox]+span::before {
+    background: url("/assets/images/check-box-unselect.svg") center no-repeat !important;
+}

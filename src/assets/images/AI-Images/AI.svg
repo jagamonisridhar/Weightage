@@ -1,0 +1,24 @@
+<svg width="25" height="20" viewBox="0 0 25 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="25" height="20" rx="4" fill="url(#paint0_linear_2498_24541)"/>
+<g filter="url(#filter0_d_2498_24541)">
+<path d="M15.5806 14.9526V15H13.0628C12.9937 14.7472 12.9098 14.4576 12.811 14.1311C12.7222 13.8046 12.6234 13.4571 12.5148 13.0885H9.31576C9.11829 13.8257 8.93562 14.4629 8.76777 15H6.25V14.9684L9.28614 5H12.5444L15.5806 14.9526ZM10.8857 6.80095C10.7869 7.33807 10.6438 7.99105 10.4562 8.75987C10.2686 9.5287 10.0711 10.3133 9.86374 11.1137H11.9816C11.7644 10.3133 11.562 9.5287 11.3744 8.75987C11.1868 7.99105 11.0436 7.33807 10.9449 6.80095H10.8857Z" fill="white"/>
+<path d="M18.9928 15H16.6231V5H18.9928V15Z" fill="white"/>
+</g>
+<defs>
+<filter id="filter0_d_2498_24541" x="5.25" y="5" width="14.7432" height="12" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="1"/>
+<feGaussianBlur stdDeviation="0.5"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.26 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_2498_24541"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_2498_24541" result="shape"/>
+</filter>
+<linearGradient id="paint0_linear_2498_24541" x1="1.25" y1="20.625" x2="25" y2="1.875" gradientUnits="userSpaceOnUse">
+<stop offset="0.0843368" stop-color="#FF79E2"/>
+<stop offset="0.385655" stop-color="#163CE4"/>
+<stop offset="0.800951" stop-color="#8800EA"/>
+</linearGradient>
+</defs>
+</svg>

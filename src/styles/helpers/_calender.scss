@@ -1,0 +1,51 @@
+@import "./mixins";
+@import "./variable";
+
+.customDropdown input {
+    height: 44px;
+    border: 1px solid #85919E;
+    box-sizing: border-box;
+    border-radius: 4px;
+    padding-top: 0;
+    padding-right: 14px;
+    padding-bottom: 0;
+    padding-left: 14px;
+    width: 140px;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+     
+    line-height: 17px;
+    color: #333333;
+    text-transform: uppercase;
+}
+
+.daterange {
+    .custom-selectBox {
+        height: 44px;
+
+        .customDropdown input {
+            height: 44px;
+            @include border(1px, solid, #85919E);
+            box-sizing: border-box;
+            border-radius: 4px;
+            @include padding(0, 14px, 0, 14px);
+            @include font(normal, 400, 14px, '', 17px, #333333);
+            text-transform: uppercase;
+        }
+
+        input::-webkit-calendar-picker-indicator {
+            background: url('../../assets/images/calendar.svg') no-repeat center;
+        }
+
+        input:focus-visible {
+            box-shadow: 0 0 0 0;
+            outline: none;
+        }
+    }
+
+    label {
+        @include font(normal, 400, 14px, '', 44px, $placeholder-text-color);
+        margin-right: 10px;
+    }
+}

@@ -1,1 +1,14 @@
-/* You can add global styles to this file, and also import other style files */
+// /* You can add global styles to this file, and also import other style files */
+
+@import "./styles/helpers/variable";
+@import "./styles/helpers/mixins";
+@import "./styles/helpers/button";
+@import "./styles/helpers/radio-button";
+@import "./styles/helpers/checkbox";
+@import "./styles/helpers/multiselect-dropdown";
+@import "./styles/helpers/form-fields";
+@import "./styles/helpers/calender";
+@import "./styles/helpers/card";
+// @import "./styles/helpers/table";
+@import "./styles/helpers/modal";
+// @import "./modal.scss";

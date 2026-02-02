@@ -1,0 +1,9 @@
+@import "./mixins";
+@import "./variable";
+
+.confirmationModal .modal-dialog .modal-content {
+    min-height: 176px;
+}
+.modal-xl {
+    --bs-modal-width: 1250px !important;
+}

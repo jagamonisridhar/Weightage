@@ -1,0 +1,185 @@
+<!-- weightage component -->
+<div class="middle-content">
+  <div class="visual-home">
+    <div class="mainContent">
+      <div class="select-a-look">
+        <div class="selectDoorImage d-flex align-items-baseline justify-content-between pe-2">          
+          <h2 class="heading mb-0">Near Match Weightage Calibrator Tool</h2>
+          
+        </div>
+        <div class="selectDoorImage d-flex w-100 align-items-baseline justify-content-between">
+
+          <!-- <div>
+            <input id="actual-btn2" type="file" accept="image/*" (change)="uploadImage($event)" hidden />
+            <label for="actual-btn2" class="search-box">
+              <img src="/assets/images/uploadphotogalleryicon.svg" class="exportImg me-2" />Upload</label>
+          </div> -->
+
+          <div class="d-flex align-items-center w-50">
+            <label class="pe-3">Search by keyword in file names: </label>
+            <input class="text-lable-input" type="text" #textInput placeholder="Enter Image Set Folder Name" (keyup)="enterKeySearch($event)"/>
+            <!-- <input id="actual-btn2" #fileInput type="file" accept="image/*" (change)="upload($event)" hidden /> -->
+            <button type="button" class="button-secondary bt-ml-10" aria-label="Upload" (click)="getAIProcessedExcelData(textInput.value)">Run</button>  
+            
+            <p style="margin-left: 10px; margin-right: 10px;">OR</p>
+            
+            <div style="border: 1px solid; width: 110px; padding: 5px; border-radius: 5px; cursor: pointer;">
+              <input id="actual-btn2" type="file" accept="image/*" (change)="uploadImage($event)" hidden />
+              <label for="actual-btn2" class="search-box">
+              <img src="/assets/images/uploadphotogalleryicon.svg" class="exportImg me-2" />Upload</label>
+            </div>
+
+            
+          </div>
+          <div class="d-flex align-items-center" *ngIf="weightageList?.length > 0" style="position: fixed; right: 0; padding: 20px;">  
+            <!-- <p style="margin-right: 90px;">Current Weightages</p> -->
+            <table class=" weightageTable">
+              <thead>
+                <tr>
+                  <th></th>
+                  <th>Current Weightages</th>                  
+                  <th></th>                  
+                </tr>
+                <tr>
+                  <th class="tr-w">#</th>
+                  <th>Parameter</th>
+                  <th>Weightage</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let item of weightageList; let i = index;">
+                  <td class="tr-w">{{item.id}}</td>
+                  <td>{{(item.parameter == "Door Type") ?  'Door Size' : item.parameter}}</td>
+                  <td>
+                    <div class="d-flex">
+                      <label for="weightage-{{i}}" class="visually-hidden">Weightage for {{item.parameter}}</label>
+                      <input id="weightage-{{i}}" class="tb-input-w" type="number" value="{{item.weightage}}" (input)="updateWeightage($event.target, item.parameter, i)" placeholder="Enter weightage" />
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>  
+            <button type="button" class="button-secondary" style="position: absolute; top: 400px;" [disabled]="!isWeightageCanUpdate" (click)="changeWeightage()">Save weightage</button>          
+          </div>          
+        </div>
+        <!-- <button type="button" class="button-secondary" style="float: right; margin-right: 90px;" [disabled]="!isWeightageCanUpdate" (click)="changeWeightage()">Save weightage</button> -->
+
+        <table *ngIf="aiProcessedExcelData?.length" class="table table-bordered" style="position: absolute; top: 120px; width : 800px;">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Image</th>
+              <th>Extracted Image</th>
+              <th>Recommendations</th>
+              <!-- <th>AI Response</th> -->
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of aiProcessedExcelData; let i = index;">
+              <td>{{i + 1}}</td>
+              <td style="width: 50px;" class="handCursor">
+                <img style="max-width: 120px;" (click)="openUploadImage(item)" src="{{item.uploaded_Image_url}}">
+                <br>
+                <br>
+                <span>{{item.image_name}}</span>
+                <br>
+                <a *ngIf="item.json_path" href="{{item.json_path}}" target="_blank">JSON Path</a>
+                <a *ngIf="item.isNewUpload" style="text-decoration: underline;" (click)="openDoorJSONObj($event, item)" target="_blank">JSON Path</a>
+                <br>                
+                <a *ngIf="item.isNewUpload" ><b>Uploaded Image</b></a>
+              </td>
+              <td>
+                <img *ngIf="item.extractedImage" [ngClass]="(item.doorType == 'Single') ? 'maxWidth120' : 'maxWidth200'" class="handCursor" (click)="openExtractedImage(item)" src="data:image/png;base64,{{item.extractedImage}}">
+                <p *ngIf="!item.extractedImage">{{item.configDetails}}</p>
+                <div *ngIf="item?.extractedData?.length && item.extractedImage">
+                  <div *ngFor="let exData of item?.extractedData" style="margin: 10px 5px -11px 5px; border: 1px solid;">
+                    <div class="config-item"><span style="background-color: #ccc; width: 100px;">{{exData?.displayName}}</span><span style="width: 120px;">{{exData?.value}}</span></div>
+                  </div>
+                </div>
+              </td>
+              <td style="display: flex; overflow: scroll; text-align: center; cursor: pointer;">
+                <p *ngIf="!item?.recommendationLooks?.length">No Near match records found</p>
+                <span *ngFor="let recommdLook of item?.recommendationLooks; let k=index"  style="padding: 5px;">
+                  <div *ngIf="recommdLook.isAILook">
+
+                  
+                  <div (click)="refreshImages($event, item, i, k)"><img style="width: 20px; float: right;" alt="Re-generate image" src="/assets/images/refreshImg.png"/></div>
+                  <img id="look_{{i}}_{{k}}" [ngClass]="(recommdLook.doorType == 'Single') ? 'maxWidth120' : 'maxWidth200'" (error)="imageLoadError($event)" (click)="openLookImage(recommdLook)" src="{{recommdLook?.item_Thumbnail}}">
+                  <p *ngIf="recommdLook.displayOrder <= 100"><b>{{recommdLook.matchpercentage}}% Match</b></p>
+                  <p *ngIf="recommdLook.displayOrder == 10000"><b>{{recommdLook.matchpercentage}}% Match(CS)</b></p>
+                  <div *ngFor="let weightage of recommdLook?.lookWeightages" style="margin: 10px 5px -11px 5px; border: 1px solid;">
+                    <div class="config-item">
+                      <span style="background-color: #ccc; width: 100px;">{{weightage.displayName}}</span>
+                      <span style="width: 120px;">{{weightage.value}}</span>
+                      <!-- <span style="width: 20px;" *ngIf="weightage.weightage"> - {{weightage.weightage}}</span>                       -->
+                    </div>                     
+                  </div>
+                </div>
+                </span>
+              </td>
+              <!-- <td>                                 
+                <textarea>{{item.configDetails}}</textarea>
+              </td>               -->
+            </tr>            
+          </tbody>
+        </table>
+
+        <div class="mainDiv" *ngIf="isUploadFlow">
+          <div class="doorDesignList">
+            <div class="DoorImage thumb-img">
+              <div class="reupload handCursor">
+                <img src="{{uploadedImage.base64Str}}" class="door-image" />
+                <span class="door-price productName">UPLOADED IMAGE</span>
+              </div>
+            </div>
+            <div class="DoorImage thumb-img">
+              <div class="reupload handCursor">
+                <img src="{{extractedImage?.door_details[0].extracted_image}}" class="door-image" />
+                <span class="door-price productName">EXTRACTED DOOR</span>
+              </div>
+            </div>
+            <div class="mb-3"
+              *ngFor="let item of doorLooksData; let i=index">
+              <div class="DoorImage thumb-img">
+                <img src="{{item.item_Thumbnail}}" class="door-image" />
+                <div *ngIf="item.checked" class="thumb-icon top-0 start-0">
+                  <div class="check-icon"><img src="/assets/images/icon-tick-white.svg"></div>
+                </div>
+              </div>
+              <div class="doorContent">
+                <p class="door-price productName">{{item.productName}}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="isLoading" class="loader-overlay">
+  <p style="color: white;">{{loaderLabel}}</p>
+  <div class="loader"></div>
+</div>
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1100">
+  <div class="toast align-items-center text-white bg-success border-0"
+    role="alert"
+    aria-live="assertive"
+    aria-atomic="true"
+    style="position: fixed; top: 1rem; left: 30rem;"
+    #toastElement>
+    <div class="d-flex">
+      <div class="toast-body">
+        {{ toastMessage }}
+      </div>
+      <button
+        type="button"
+        class="btn-close btn-close-white me-2 m-auto"
+        data-bs-dismiss="toast"
+        aria-label="Close"
+      ></button>
+    </div>
+  </div>
+</div>
+<!-- weightage component -->

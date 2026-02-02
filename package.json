@@ -6,7 +6,11 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "devbuild": "ng build --configuration=development",
+    "testbuild": "ng build --configuration=test --build-optimizer --source-map=true",
+    "stagingbuild": "ng build --configuration=staging --build-optimizer --source-map=true",
+    "prodbuild": "ng build --configuration=production --build-optimizer"
   },
   "private": true,
   "dependencies": {
@@ -18,6 +22,9 @@
     "@angular/platform-browser": "^16.2.0",
     "@angular/platform-browser-dynamic": "^16.2.0",
     "@angular/router": "^16.2.0",
+    "bootstrap": "^5.3.5",
+    "crypto-js": "^4.1.1",
+    "ngx-toastr": "^19.0.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
     "zone.js": "~0.13.0"
@@ -26,6 +33,8 @@
     "@angular-devkit/build-angular": "^16.2.4",
     "@angular/cli": "^16.2.4",
     "@angular/compiler-cli": "^16.2.0",
+    "@types/bootstrap": "^5.2.10",
+    "@types/crypto-js": "^4.2.2",
     "@types/jasmine": "~4.3.0",
     "jasmine-core": "~4.6.0",
     "karma": "~6.4.0",

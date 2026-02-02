@@ -1,0 +1,99 @@
+@import "./mixins";
+@import "./variable";
+
+button {
+  border-radius: 4px !important;
+  text-transform: uppercase;
+  min-width: 80px;
+  text-align: center;
+  height: 44px;
+  cursor: pointer;
+  @include font(normal, 700 !important, 14px, '', 16px, null);
+  @include padding(null, 16px, null, 16px);
+  @include border(1px, solid, transparent);
+  background: $white-color;
+}
+
+button:focus {
+  outline: none !important;
+}
+
+button:disabled {
+  cursor: no-drop;
+}
+
+button.button-primary {
+  text-transform: uppercase !important;
+  background-color: $maroon-color;
+  color: $white-color;
+}
+
+button.button-primary:hover {
+  background: $maroon-hover-color !important;
+}
+
+button.button-primary:active {
+  background: $maroon-active-color !important;
+}
+
+button.button-primary:disabled {
+  background: rgba(102, 51, 43, 0.2) !important;
+}
+
+button.button-secondary {
+  background-color: $white-color;
+  color: $maroon-color;
+  border-color: $maroon-color;
+}
+
+button.button-secondary:hover {
+  color: $maroon-hover-color;
+  border-color: $maroon-hover-color;
+}
+
+button.button-secondary:active {
+  background: #e0d6d5;
+  color: $maroon-color;
+  border-color: $maroon-color;
+}
+
+button.button-secondary:disabled {
+  color: #e1d7d5;
+  border-color: #e1d7d5;
+}
+
+button.button-primary.plusIconBtn:hover {
+  background: transparent url('/assets/images/PlusIcon.svg') no-repeat 50% 22% !important;
+}
+
+.bottomNav button.button-primary {
+  float: right;
+}
+
+button.button-tertiary {
+  text-transform: uppercase !important;
+  background-color: transparent;
+  color: $maroon-color;
+}
+
+button.button-tertiary:hover {
+  background-color: #f7f9fb;
+}
+
+button.button-tertiary:active {
+  background-color: $grey-color;
+}
+
+button.button-tertiary:disabled {
+  color: $light-grey-color;
+  background-color: $bg-color;
+}
+
+@media(max-width:743px){
+  .skipBtn{
+    button{
+      @include font(normal, 700 !important, 11px !important, '', 16px, null);
+      @include padding(null, 10px !important, null, 10px !important);
+    }
+  }
+}

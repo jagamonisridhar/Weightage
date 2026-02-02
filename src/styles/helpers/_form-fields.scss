@@ -1,0 +1,212 @@
+@import "./mixins";
+@import "./variable";
+
+//text-box css//
+
+input[type="text"]::placeholder {
+  color: $light-grey-color !important;
+}
+
+.formField {
+  position: relative;
+  margin-bottom: 0px !important;
+}
+
+.formField>input,
+.formField>textarea {
+  width: 400px;
+  @include border-radius(4px);
+  background-color: $white-color;
+  outline: 0;
+  margin: 28px 0 8px 0;
+  text-align: left;
+  position: relative;
+  text-transform: initial;
+  @include padding(12px, 16px, 12px, 16px);
+  @include border(1px, solid, $light-grey-color);
+  @include font(normal,
+    normal,
+    16px,
+    '',
+    19px,
+    $placeholder-text-color );
+}
+
+.modal-body {
+
+  .formField>input,
+  .formField>textarea {
+    margin: 28px 0 0px 0 !important;
+  }
+
+  // .formField {
+  //   background-color: $bg-color !important;
+  // }
+}
+
+textarea {
+  height: 150px;
+  resize: none !important;
+}
+
+.formField>input:focus,
+.formField>textarea:focus {
+  box-shadow: 0 8px 18px 0 rgba(91, 92, 105, 0.2),
+    0 0 1px 0 rgba(91, 92, 105, 0.3);
+  border: solid 1px $maroon-color;
+  background-color: #fff;
+}
+
+.formField>input:hover,
+.formField>textarea:hover {
+  opacity: 0.98;
+}
+
+.formField>input::placeholder,
+.formField>textarea::placeholder {
+  color: $placeholder-text-color;
+}
+
+.formField>input:-ms-input-placeholder,
+.formField>textarea:-ms-input-placeholder {
+  color: $placeholder-text-color;
+}
+
+.formField>input::-ms-input-placeholder,
+.formField>textarea::-ms-input-placeholder {
+  color: $placeholder-text-color;
+}
+
+.formField>input:disabled {
+  border: solid 1px #e4e6ea;
+  background-color: #f1f2f3;
+  cursor: no-drop;
+}
+
+.formField>input[type="text"] {
+  height: 44px;
+}
+
+label.input_label {
+  display: block;
+  position: absolute;
+  top: 0;
+  margin: 0;
+  @include font(normal, 400, 14px, '', 20px, $placeholder-text-color !important);
+}
+
+label.input_label+p {
+  color: $red-color;
+  font-size: 14px;
+  position: relative;
+}
+
+label.input_label+p {
+  margin-bottom: 0;
+}
+
+input+label.input_label+p:before {
+  background: url(../../assets/images/important-message-error.svg) no-repeat;
+  content: "";
+  padding: 4px 12px;
+}
+
+input:disabled+label.input_label {
+  color: #b1b8be;
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox */
+// input[type="number"] {
+//   -moz-appearance: textfield;
+// }
+
+//select-box css//
+.custom-label,
+.label {
+  @include font(normal, 700, 16px, '', 20px, $black-color);
+}
+
+.compareDoor .RightContent .custom-select .ng-select .ng-select-container {
+  min-height: 38px !important;
+}
+
+.custom-select {
+  .ng-select {
+    .ng-arrow-wrapper {
+      height: 20px;
+      width: 23px;
+      background-image: url(../../assets/images/arrow-down.svg) !important;
+      background-repeat: no-repeat;
+      margin: 0 22px;
+      padding: 0;
+
+      .ng-arrow {
+        display: none !important;
+      }
+    }
+
+    .ng-select-container {
+      @include border(1px, solid, $light-grey-color);
+      min-height: 44px !important;
+    }
+  }
+
+  .ng-select-opened .ng-arrow-wrapper {
+    -webkit-transform: rotate(180deg);
+    -ms-transform: rotate(180deg);
+    transform: rotate(180deg);
+  }
+
+  .ng-value-container {
+    padding-left: 16px !important;
+
+    .ng-placeholder {
+      @include font(normal, normal, 16px, '', 19px, $light-grey-color !important);
+    }
+
+    .ng-input {
+      padding-left: 24px !important;
+      top: 10px !important;
+    }
+  }
+
+  .ng-select .ng-clear-wrapper {
+    display: none;
+  }
+
+  .ng-select.ng-select-multiple .ng-select-container .ng-value-container {
+    .ng-placeholder {
+      @include font(normal,
+        normal,
+        16px,
+        '',
+        19px,
+        $placeholder-text-color );
+      padding-top: inherit;
+    }
+  }
+
+  .ng-dropdown-panel .ng-dropdown-panel-items .ng-option {
+    @include font(normal,
+      normal,
+      16px,
+      '',
+      19px,
+      $placeholder-text-color );
+    @include padding(16px, 24px, 16px, 24px);
+  }
+}
+
+@media only screen and (max-width: 743px) {
+
+  .formField>input,
+  .formField>textarea {
+    font-size: 24px;
+  }
+}
